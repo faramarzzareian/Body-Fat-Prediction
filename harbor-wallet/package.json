@@ -1,0 +1,21 @@
+{
+  "name": "harbor-wallet",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Harbor — a MetaMask-style crypto wallet for Firefox",
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "typecheck": "tsc --noEmit",
+    "test:smoke": "node --experimental-strip-types ./scripts/smoke-crypto.mjs"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "ethers": "^6.15.0"
+  },
+  "devDependencies": {
+    "@types/firefox-webext-browser": "^120.0.4",
+    "typescript": "^5.9.2",
+    "vite": "^7.1.2"
+  }
+}

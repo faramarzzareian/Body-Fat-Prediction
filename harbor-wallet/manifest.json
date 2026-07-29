@@ -1,0 +1,56 @@
+{
+  "manifest_version": 3,
+  "name": "Harbor Wallet",
+  "version": "1.0.0",
+  "description": "A MetaMask-style Ethereum wallet for Firefox. Create or import a wallet, send ETH, and connect to dApps.",
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "harbor-wallet@example.com",
+      "strict_min_version": "128.0"
+    }
+  },
+  "icons": {
+    "16": "icons/icon-16.png",
+    "48": "icons/icon-48.png",
+    "128": "icons/icon-128.png"
+  },
+  "action": {
+    "default_popup": "popup/index.html",
+    "default_title": "Harbor Wallet",
+    "default_icon": {
+      "16": "icons/icon-16.png",
+      "48": "icons/icon-48.png"
+    }
+  },
+  "background": {
+    "scripts": ["background.js"],
+    "type": "module"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"],
+      "run_at": "document_start",
+      "all_frames": false
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": ["inpage.js"],
+      "matches": ["<all_urls>"]
+    }
+  ],
+  "permissions": ["storage", "alarms", "tabs", "notifications", "windows"],
+  "host_permissions": [
+    "https://cloudflare-eth.com/*",
+    "https://rpc.sepolia.org/*",
+    "https://rpc.ankr.com/*",
+    "https://ethereum-sepolia-rpc.publicnode.com/*",
+    "https://eth.llamarpc.com/*",
+    "https://1rpc.io/*",
+    "https://rpc.walletconnect.com/*"
+  ],
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https:"
+  }
+}
